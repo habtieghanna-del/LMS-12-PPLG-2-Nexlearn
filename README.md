@@ -24,13 +24,21 @@ LMS sekolah responsif berbasis Next.js App Router, TypeScript, Prisma, dan MySQL
 
 ## Akun administratif
 
-Buat akun Super Admin, Admin, Kepsek, dan Kurikulum dengan password acak melalui terminal:
+Buat akun Super Admin, Admin, Kepsek, dan Kurikulum dengan password acak:
 
 ```powershell
 npm run db:bootstrap-accounts
 ```
 
 Username/email sudah ditentukan (`superadmin@lms.sch.id`, `admin@lms.sch.id`, `kepsek@lms.sch.id`, `kurikulum@lms.sch.id`). Password acak hanya ditampilkan setelah akun berhasil dibuat; simpan dengan aman karena tidak dapat dibaca kembali. Perintah ini hanya berjalan untuk database lokal dan melewati akun yang sudah ada tanpa mengubahnya.
+
+Untuk bootstrap akun pada database remote seperti TiDB Cloud, gunakan opt-in eksplisit setelah migration:
+
+```powershell
+npm run db:bootstrap-accounts -- --allow-remote
+```
+
+Command ini melewati akun yang sudah ada. Gunakan `--rotate-existing` hanya jika memang ingin mengganti password akun yang sudah ada. Untuk TiDB Cloud, pastikan `DB_SSL=true` pada environment migrasi dan deployment. Jangan jalankan seed akun demo pada production.
 
 Untuk mengganti password akun yang sudah ada (misalnya akun demo lama), jalankan secara eksplisit:
 
@@ -48,6 +56,7 @@ Rotasi mengganti password keempat akun yang sudah ada dengan email cocok, tetapi
 - `npm run db:setup` membuat database lokal yang belum ada dan menerapkan migration yang belum dijalankan.
 - `npm run db:migrate` menerapkan migration yang sudah dibuat; jangan jalankan untuk production sebelum meninjau backup, baseline, dan migration SQL.
 - `npm run db:seed` mengisi data demo tanpa menghapus atau menimpa akun yang ada.
+- Untuk database remote yang sudah dibuat, gunakan `npm run db:migrate` (bukan `db:setup`); set `DB_SSL=true` untuk TiDB Cloud.
 
 Konfigurasi `.env` lama (`DB_HOST`, `DB_PORT`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`) tetap didukung. `DB_NAME` default-nya `NexLearn`. Jangan masukkan kredensial ke Git.
 

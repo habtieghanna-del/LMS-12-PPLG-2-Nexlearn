@@ -29,16 +29,17 @@ async function main() {
 
   const args = process.argv.slice(2);
   if (args.includes("--help")) {
-    console.log("Usage: npm run db:bootstrap-accounts [-- --rotate-existing]");
+    console.log("Usage: npm run db:bootstrap-accounts [-- --allow-remote] [--rotate-existing]");
     console.log("Creates the four predefined administrative accounts with random passwords.");
+    console.log("--allow-remote      Allow account bootstrap on a non-local database.");
     console.log("--rotate-existing  Replace passwords for existing accounts with matching emails.");
     return;
   }
-  if (args.some((arg) => arg !== "--rotate-existing")) {
+  if (args.some((arg) => !["--allow-remote", "--rotate-existing"].includes(arg))) {
     throw new Error("Opsi tidak dikenal. Jalankan dengan --help untuk melihat penggunaan.");
   }
-  if (!isLocalDatabase()) {
-    throw new Error("Bootstrap akun dibatasi ke database lokal (localhost).");
+  if (!isLocalDatabase() && !args.includes("--allow-remote")) {
+    throw new Error("Bootstrap database remote memerlukan opsi --allow-remote.");
   }
 
   const rotateExisting = args.includes("--rotate-existing");

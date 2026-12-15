@@ -1,171 +1,102 @@
-"use client";
-
-import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import Link from "next/link";
 import LogoMark from "@/components/Logo";
-import RingDecoration from "@/components/RingDecoration";
-import Footer from "@/components/Footer";
-import { ROLES } from "@/lib/roles";
-import { login } from "@/lib/auth-client";
 
-function LoginPage() {
-  const router = useRouter();
-  const searchParams = useSearchParams();
-  const blockedRedirect = searchParams.get("from");
+const features = [
+  {
+    number: "01",
+    title: "Materi",
+    description: "Akses bahan belajar yang dibagikan untuk kelasmu.",
+  },
+  {
+    number: "02",
+    title: "Tugas",
+    description: "Lihat tenggat dan kumpulkan pekerjaan dari satu tempat.",
+  },
+  {
+    number: "03",
+    title: "Asesmen",
+    description: "Ikuti kuis dan ujian sesuai jadwal pembelajaran.",
+  },
+];
 
-  const [roleId, setRoleId] = useState(ROLES[0].id);
-  const [email, setEmail] = useState("");
-  const [password, setPassword] = useState("");
-  const [error, setError] = useState(null);
-  const [submitting, setSubmitting] = useState(false);
-
-  async function handleSubmit(e) {
-    e.preventDefault();
-    setError(null);
-    setSubmitting(true);
-
-    const result = await login(email, password);
-    setSubmitting(false);
-
-    if (!result.ok) {
-      setError(result.error);
-      return;
-    }
-
-    // Redirect based on the role tied to the account that just authenticated
-    // (result.session.roleId), not the tab the user happened to have
-    // selected — the tabs below are only there so testers can eyeball each
-    // dashboard's demo credentials.
-    router.push(`/dashboard/${result.session.roleId}`);
-    router.refresh();
-  }
-
+export default function HomePage() {
   return (
-    <div className="min-h-screen w-full bg-[#0f1524] font-['Intel_One_Mono',_monospace] flex flex-col">
-      <div className="flex flex-1 flex-col lg:flex-row">
-        <div
-          className="relative flex-1 overflow-hidden border-b border-[#8a8582] p-8 sm:p-10 lg:border-b-0 lg:border-r lg:p-20"
-          style={{
-            backgroundImage:
-              "linear-gradient(147.7deg, rgb(18, 34, 50) 0.96%, rgb(21, 51, 68) 72.3%)",
-          }}
-        >
-          <RingDecoration />
+    <main className="relative min-h-[100svh] overflow-hidden bg-[#0f1524] text-white">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-40 top-40 h-80 w-80 rounded-full border border-[#38e0f2]/10"
+      />
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -right-36 top-24 h-72 w-72 rounded-full border border-[#38e0f2]/10"
+      />
 
-          <div className="flex items-center gap-3">
-            <LogoMark />
+      <header className="relative z-10 mx-auto flex w-full max-w-6xl items-center justify-between px-5 py-5 sm:px-8">
+        <Link href="/" className="flex items-center gap-2.5" aria-label="NexLearn, beranda">
+          <LogoMark size={40} />
+          <span className="text-xl font-semibold tracking-wide text-[#38e0f2]">NexLearn</span>
+        </Link>
+        <Link
+          href="/login"
+          className="rounded-full border border-[#38e0f2]/60 px-5 py-2.5 text-sm font-medium text-[#38e0f2] transition hover:bg-[#38e0f2]/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38e0f2]"
+        >
+          Masuk
+        </Link>
+      </header>
+
+      <section className="relative z-10 mx-auto grid min-h-[calc(100svh-80px)] w-full max-w-6xl items-center gap-12 px-5 py-12 sm:px-8 md:grid-cols-2 md:gap-16 md:py-16">
+        <div>
+          <p className="text-xs font-semibold uppercase tracking-[0.24em] text-[#38e0f2]">
+            Learning Management System
+          </p>
+          <h1 className="mt-5 max-w-xl text-4xl font-semibold leading-tight sm:text-5xl lg:text-6xl">
+            Belajar lebih terarah,
+            <span className="block text-[#38e0f2]">tumbuh bersama.</span>
+          </h1>
+          <p className="mt-5 max-w-lg text-base leading-7 text-[#c0c9d4] sm:text-lg">
+            Satu ruang untuk materi, tugas, dan asesmen yang membantu kegiatan belajar di
+            sekolah berjalan lebih mudah.
+          </p>
+          <div className="mt-8 flex flex-col items-start gap-3 sm:flex-row sm:items-center">
+            <Link
+              href="/login"
+              className="inline-flex min-h-12 items-center justify-center gap-3 rounded-xl bg-[#38d6e8] px-6 py-3 font-semibold text-[#0f1524] shadow-[0_8px_28px_rgba(56,224,242,0.18)] transition hover:bg-[#6ce9f4] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              Masuk ke NexLearn <span aria-hidden="true">→</span>
+            </Link>
+            <span className="text-sm text-[#8a99aa]">Untuk seluruh warga sekolah</span>
+          </div>
+        </div>
+
+        <div className="rounded-3xl border border-white/10 bg-[#151e30]/90 p-5 shadow-2xl shadow-black/20 backdrop-blur sm:p-7">
+          <div className="flex items-center justify-between gap-4 border-b border-white/10 pb-5">
             <div>
-              <div className="text-[#38e0f2] text-xl sm:text-2xl leading-none">NexLearn</div>
-              <div className="text-[#38e0f2] text-base mt-1">Learning Management System</div>
+              <p className="text-xs uppercase tracking-[0.18em] text-[#8a99aa]">NexLearn</p>
+              <h2 className="mt-2 text-xl font-semibold sm:text-2xl">Ruang belajar dalam satu tempat</h2>
+            </div>
+            <div className="flex h-11 w-11 flex-none items-center justify-center rounded-2xl bg-[#38e0f2]/10 text-sm font-semibold text-[#38e0f2]">
+              NL
             </div>
           </div>
 
-          <div className="mt-[150px] max-w-[500px]">
-            <p className="text-white text-3xl sm:text-[38px] leading-tight m-0">Welcome to the gate</p>
-            <p className="text-[#38e0f2] text-3xl sm:text-[38px] leading-tight m-0">to reach your dreams</p>
-          </div>
-
-          <div className="mt-[70px] flex flex-wrap gap-3.5">
-            {ROLES.map((role) => {
-              const active = role.id === roleId;
-              return (
-                <button
-                  key={role.id}
-                  type="button"
-                  onClick={() => setRoleId(role.id)}
-                  className={
-                    "rounded-full border-2 px-5 py-2 text-lg transition-colors cursor-pointer " +
-                    (active
-                      ? "bg-[#38e0f2] border-white text-white"
-                      : "bg-[#122535] border-[#8a8582] text-[#8a8582] hover:border-[#38e0f2] hover:text-[#38e0f2]")
-                  }
-                  aria-pressed={active}
-                >
-                  {role.label}
-                </button>
-              );
-            })}
-          </div>
-
-        </div>
-
-        <div className="flex-1 bg-[#0f1524] flex items-center p-8 sm:p-10 lg:p-16 lg:pt-[218px] lg:items-start">
-          <form onSubmit={handleSubmit} className="w-full max-w-[582px]" noValidate>
-            <h1 className="text-white text-3xl sm:text-4xl m-0">Masuk</h1>
-            <p className="text-[#8a8582] text-lg sm:text-xl mt-2">
-              Masukkan email dan password kamu.
-            </p>
-
-            {blockedRedirect && !error && (
-              <p className="mt-4 rounded-[10px] border-2 border-[#f28f38] bg-[rgba(242,143,56,0.12)] px-4 py-3 text-[#f28f38] text-sm">
-                Silakan login terlebih dahulu untuk mengakses halaman itu.
-              </p>
-            )}
-
-            {error && (
-              <p
-                role="alert"
-                className="mt-4 rounded-[10px] border-2 border-[#f25438] bg-[rgba(242,84,56,0.12)] px-4 py-3 text-[#f25438] text-sm"
+          <div className="mt-5 grid gap-3 sm:grid-cols-3 md:grid-cols-1">
+            {features.map((feature) => (
+              <article
+                key={feature.number}
+                className="flex gap-4 rounded-2xl border border-white/5 bg-[#0f1524]/70 p-4"
               >
-                {error}
-              </p>
-            )}
-
-            <label className="block mt-8">
-              <span className="block text-[#8a8582] text-lg sm:text-xl mb-2.5">Email</span>
-              <input
-                type="email"
-                required
-                autoComplete="username"
-                value={email}
-                onChange={(e) => setEmail(e.target.value)}
-                className="w-full h-[58px] rounded-[10px] bg-[#122535] border-2 border-[#8a8582] px-4 text-white text-base focus:outline-none focus:border-[#38e0f2]"
-              />
-            </label>
-
-            <label className="block mt-6">
-              <span className="block text-[#8a8582] text-lg sm:text-xl mb-2.5">Password</span>
-              <input
-                type="password"
-                required
-                minLength={6}
-                autoComplete="current-password"
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                className="w-full h-[58px] rounded-[10px] bg-[#122535] border-2 border-[#8a8582] px-4 text-white text-base focus:outline-none focus:border-[#38e0f2]"
-              />
-            </label>
-
-            <button
-              type="submit"
-              disabled={submitting}
-              className="mt-8 w-full h-[58px] rounded-[10px] border border-[#409ce9] text-[#0f1524] text-3xl cursor-pointer shadow-[2px_4px_13px_0px_rgba(194,110,243,0.47)] disabled:opacity-60 disabled:cursor-not-allowed"
-              style={{
-                backgroundImage:
-                  "linear-gradient(67.15deg, rgb(64, 156, 233) 11.67%, rgb(154, 181, 204) 62.6%, rgb(194, 110, 243) 93.98%)",
-              }}
-            >
-              {submitting ? "Memeriksa..." : "Masuk"}
-            </button>
-
-            <p className="mt-4 text-[15px] text-[#8a8582] max-w-[476px] leading-snug">
-              Sistem otomatis mengarahkan ke dashboard sesuai akun — bukan tab yang dipilih di
-              sisi kiri.
-            </p>
-          </form>
+                <span className="flex h-9 w-9 flex-none items-center justify-center rounded-xl bg-[#38e0f2]/10 text-xs font-semibold text-[#38e0f2]">
+                  {feature.number}
+                </span>
+                <div>
+                  <h3 className="font-semibold">{feature.title}</h3>
+                  <p className="mt-1 text-sm leading-6 text-[#aeb9c8]">{feature.description}</p>
+                </div>
+              </article>
+            ))}
+          </div>
         </div>
-      </div>
-
-      <Footer />
-    </div>
-  );
-}
-
-// useSearchParams() butuh Suspense boundary agar halaman login bisa di-build.
-export default function Page() {
-  return (
-    <Suspense fallback={null}>
-      <LoginPage />
-    </Suspense>
+      </section>
+    </main>
   );
 }

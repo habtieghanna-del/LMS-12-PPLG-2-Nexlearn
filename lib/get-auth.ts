@@ -8,7 +8,7 @@ export async function requireRole(roleId: string | string[]) {
   const user = await getSessionUser();
   const allowed = Array.isArray(roleId) ? roleId : [roleId];
   if (!user) {
-    redirect(`/?from=/dashboard/${allowed[0]}`);
+    redirect(`/login?from=${encodeURIComponent(`/dashboard/${allowed[0]}`)}`);
   }
   if (!allowed.includes(user.roleId)) {
     redirect(`/dashboard/${user.roleId}/ringkasan`);
