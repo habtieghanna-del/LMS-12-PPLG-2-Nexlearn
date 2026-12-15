@@ -6,15 +6,36 @@ import { useRouter, useSearchParams } from "next/navigation";
 import LogoMark from "@/components/Logo";
 import { login } from "@/lib/auth-client";
 
+const loginCategories = [
+  {
+    id: "admin",
+    label: "Admin",
+    description: "Mencakup Admin, Super Admin, Kepsek, dan Kurikulum.",
+  },
+  {
+    id: "guru",
+    label: "Guru",
+    description: "Untuk akun Guru.",
+  },
+  {
+    id: "siswa",
+    label: "Siswa",
+    description: "Untuk akun Siswa.",
+  },
+];
+
 function LoginPage() {
   const router = useRouter();
   const searchParams = useSearchParams();
   const blockedRedirect = searchParams.get("from");
 
+  const [selectedCategory, setSelectedCategory] = useState("admin");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState(null);
   const [submitting, setSubmitting] = useState(false);
+  const categoryDescription =
+    loginCategories.find((category) => category.id === selectedCategory)?.description;
 
   async function handleSubmit(e) {
     e.preventDefault();
@@ -68,6 +89,35 @@ function LoginPage() {
           </p>
         </div>
 
+        <fieldset className="mt-6">
+          <legend className="mb-2 text-sm font-medium text-[#c0c9d4]">
+            Pilih jenis akun
+          </legend>
+          <div className="grid grid-cols-3 gap-2">
+            {loginCategories.map((category) => {
+              const isSelected = selectedCategory === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedCategory(category.id)}
+                  className={`min-h-10 rounded-lg border px-2 py-2 text-sm font-medium transition focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#38e0f2] ${
+                    isSelected
+                      ? "border-[#38e0f2] bg-[#38e0f2]/10 text-[#38e0f2]"
+                      : "border-[#536174] text-[#aeb9c8] hover:border-[#38e0f2]/60 hover:text-white"
+                  }`}
+                >
+                  {category.label}
+                </button>
+              );
+            })}
+          </div>
+          <p aria-live="polite" className="mt-2 min-h-5 text-xs leading-5 text-[#8491a3]">
+            {categoryDescription}
+          </p>
+        </fieldset>
+
         {blockedRedirect && !error && (
           <p className="mt-5 rounded-xl border border-[#f28f38]/50 bg-[#f28f38]/10 px-4 py-3 text-sm leading-5 text-[#ffb66f]">
             Silakan login terlebih dahulu untuk mengakses halaman itu.
@@ -119,7 +169,7 @@ function LoginPage() {
         </form>
 
         <p className="mt-5 text-center text-xs leading-5 text-[#8491a3]">
-          Kamu akan diarahkan ke dashboard sesuai peran akun.
+          Setelah login, kamu diarahkan ke dashboard sesuai peran yang terdaftar.
         </p>
       </section>
     </main>
